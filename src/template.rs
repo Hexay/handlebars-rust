@@ -1143,6 +1143,21 @@ mod test {
     }
 
     #[test]
+    fn test_long_run_of_backslashes() {
+        // Took minutes when every backslash scanned the rest of the run.
+        let run = "\\".repeat(500_000);
+        let t = Template::compile(&run).unwrap();
+        assert_eq!(t.elements, [RawString(run.clone())]);
+
+        let t = Template::compile(&format!("{run}{{{{a}}}}")).unwrap();
+        assert_eq!(t.elements.len(), 2);
+        assert_eq!(t.elements[0], RawString(run[1..].to_string()));
+
+        let t = Template::compile(&format!("{{{{{{{{a}}}}}}}}{run}{{{{{{{{/a}}}}}}}}")).unwrap();
+        assert_eq!(t.elements.len(), 1);
+    }
+
+    #[test]
     fn test_backslash_inside_raw_string() {
         let source = r"C:\temp\\dir \x{{a}}\ ";
         let t = Template::compile(source).unwrap();

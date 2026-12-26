@@ -79,7 +79,7 @@ trailing_tilde_to_omit_whitespace? ~ "}}" }
 partial_expression = { "{{" ~ leading_tilde_to_omit_whitespace? ~ ">" ~ partial_exp_line
                      ~ trailing_tilde_to_omit_whitespace? ~ "}}" }
 
-invert_tag_item = { "else"|"^" }
+invert_tag_item = @{ ("else" ~ !symbol_char)|"^" }
 invert_tag = { !escape ~ "{{" ~ leading_tilde_to_omit_whitespace? ~ invert_tag_item
              ~ trailing_tilde_to_omit_whitespace? ~ "}}" }
 invert_chain_tag = { !escape ~ "{{" ~ leading_tilde_to_omit_whitespace? ~ invert_tag_item
